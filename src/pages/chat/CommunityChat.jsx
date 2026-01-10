@@ -4,12 +4,16 @@ import { useAuth } from '../../context/AuthContext';
 import { Send, MessageSquare, Hash, Loader2 } from 'lucide-react';
 import { format } from 'date-fns';
 
+const GIF_URL = 'https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDNvdnk3dXZrNG93cG00eWY3YXMzeXJuN3F5djZneno3bG1hNmZ0dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/tIeCLkB8geYtW/giphy.gif';
+// const GIF_URL = 'https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWxkeDF2MTIzajRxcTZlYndpMnB6eWFja2tpMThob2NwMzB5NTY5dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/77M1vQdcHPDTOFw706/giphy.gif';
+
 const CommunityChat = () => {
     const { user } = useAuth();
     const [clubs, setClubs] = useState([]);
     const [selectedClub, setSelectedClub] = useState(null);
     const [messages, setMessages] = useState([]);
     const [newMessage, setNewMessage] = useState('');
+    const [isGifTabOpen, setIsGifTabOpen] = useState(false);
     const [loading, setLoading] = useState(true);
     const messagesEndRef = useRef(null);
     const subscriptionRef = useRef(null);
@@ -147,6 +151,28 @@ const CommunityChat = () => {
         }
     };
 
+    const handleSendGif = async () => {
+        if (!selectedClub) return;
+
+        try {
+            const { error } = await supabase
+                .from('messages')
+                .insert({
+                    club_id: selectedClub.id,
+                    user_id: user.id,
+                    content: GIF_URL
+                });
+
+            if (error) throw error;
+
+            setIsGifTabOpen(false);
+            await fetchMessages(selectedClub.id);
+        } catch (error) {
+            console.error('Error sending GIF:', error);
+            alert('Failed to send GIF');
+        }
+    };
+
     if (loading) return <div className="flex justify-center p-12"><Loader2 className="w-8 h-8 animate-spin text-indigo-600" /></div>;
 
     if (clubs.length === 0) {
@@ -235,7 +261,15 @@ const CommunityChat = () => {
                                         ? 'bg-indigo-600 text-white rounded-br-none'
                                         : 'bg-gray-100 text-gray-900 rounded-bl-none'
                                         }`}>
-                                        {msg.content}
+                                        {msg.content === GIF_URL ? (
+                                            <img
+                                                src={GIF_URL}
+                                                alt="GIF content"
+                                                className="rounded-lg max-w-[200px] w-full object-cover"
+                                            />
+                                        ) : (
+                                            msg.content
+                                        )}
                                     </div>
                                     <span className="text-[10px] text-gray-300 mt-1 px-1">
                                         {format(new Date(msg.created_at), 'h:mm a')}
@@ -248,8 +282,33 @@ const CommunityChat = () => {
                 </div>
 
                 {/* Input Area */}
-                <div className="p-4 border-t border-gray-200 bg-gray-50">
+                <div className="p-4 border-t border-gray-200 bg-gray-50 relative">
+                    {isGifTabOpen && (
+                        <div className="absolute bottom-full left-4 mb-2 p-3 bg-white rounded-xl shadow-xl border border-gray-200 z-20 animate-in fade-in slide-in-from-bottom-2 duration-200">
+                            <div className="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wider">Select GIF</div>
+                            <button
+                                onClick={handleSendGif}
+                                className="block hover:opacity-90 transition-opacity transform active:scale-95 transition-transform"
+                            >
+                                <img
+                                    src={GIF_URL}
+                                    alt="Select this GIF"
+                                    className="w-32 h-32 object-cover rounded-lg border border-gray-100"
+                                />
+                            </button>
+                        </div>
+                    )}
                     <form onSubmit={handleSendMessage} className="flex gap-2">
+                        <button
+                            type="button"
+                            onClick={() => setIsGifTabOpen(!isGifTabOpen)}
+                            className={`px-3 py-2 rounded-xl transition-all shadow-sm border font-bold text-xs tracking-wide flex items-center justify-center ${isGifTabOpen
+                                ? 'bg-indigo-600 text-white border-indigo-600 shadow-indigo-200'
+                                : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'
+                                }`}
+                        >
+                            GIF
+                        </button>
                         <input
                             type="text"
                             value={newMessage}

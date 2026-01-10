@@ -159,13 +159,19 @@ const QrPass = () => {
                                     </p>
                                     <p className="text-xs text-gray-400 mt-2 mb-6">Scan at entrance</p>
 
-                                    {selectedTicket.events?.created_by !== user.id && (
-                                        <button
-                                            onClick={() => handleCancelTicket(selectedTicket.id)}
-                                            className="w-full py-2 px-4 bg-red-50 text-red-600 text-sm font-semibold rounded-xl hover:bg-red-100 transition-colors border border-red-200"
-                                        >
-                                            Cancel Ticket
-                                        </button>
+                                    {(new Date(selectedTicket.events?.date) < new Date()) ? (
+                                        <div className="w-full py-2 px-4 bg-gray-300 text-gray-600 text-sm font-bold rounded-xl text-center cursor-not-allowed">
+                                            Event Ended
+                                        </div>
+                                    ) : (
+                                        selectedTicket.events?.created_by !== user.id && (
+                                            <button
+                                                onClick={() => handleCancelTicket(selectedTicket.id)}
+                                                className="w-full py-2 px-4 bg-red-50 text-red-600 text-sm font-semibold rounded-xl hover:bg-red-100 transition-colors border border-red-200"
+                                            >
+                                                Cancel Ticket
+                                            </button>
+                                        )
                                     )}
                                 </div>
                             </div>

@@ -214,6 +214,7 @@ const EventDetail = () => {
 
     const isFull = event.capacity > 0 && registrationCount >= event.capacity;
     const remainingSpots = event.capacity > 0 ? event.capacity - registrationCount : null;
+    const isEventEnded = new Date(event.date) < new Date();
 
     return (
         <div className="max-w-4xl mx-auto">
@@ -261,43 +262,49 @@ const EventDetail = () => {
 
                             {/* Action Area */}
                             <div className="flex items-center gap-4 border-t border-gray-100 pt-6">
-                                {!isRegistered ? (
-                                    <button
-                                        onClick={handleRegister}
-                                        disabled={registering || isFull}
-                                        className={`flex-1 py-3 px-6 rounded-xl font-bold text-white shadow-lg transition-all transform active:scale-95 ${isFull
-                                            ? 'bg-gray-400 cursor-not-allowed'
-                                            : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-200'
-                                            }`}
-                                    >
-                                        {registering ? 'Registering...' : (isFull ? 'Sold Out' : 'Register Now / Get Ticket')}
-                                    </button>
-                                ) : (
-                                    <div className="flex-1 flex flex-col gap-3">
-                                        <div className="bg-green-50 text-green-700 border border-green-200 p-4 rounded-xl flex items-center justify-center font-medium">
-                                            <CheckCircle2 className="w-5 h-5 mr-2" />
-                                            You are registered for this event!
-                                        </div>
-                                        <button
-                                            onClick={() => navigate('/tickets')}
-                                            className="w-full py-2.5 text-indigo-600 hover:bg-indigo-50 rounded-lg font-semibold transition-colors"
-                                        >
-                                            View My Ticket
-                                        </button>
+                                {isEventEnded ? (
+                                    <div className="w-full bg-gray-300 text-gray-600 py-3 rounded-xl font-bold text-center cursor-not-allowed">
+                                        Event Ended
                                     </div>
+                                ) : (
+                                    <>
+                                        {!isRegistered ? (
+                                            <button
+                                                onClick={handleRegister}
+                                                disabled={registering || isFull}
+                                                className={`flex-1 py-3 px-6 rounded-xl font-bold text-white shadow-lg transition-all transform active:scale-95 ${isFull
+                                                    ? 'bg-gray-400 cursor-not-allowed'
+                                                    : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-200'
+                                                    }`}
+                                            >
+                                                {registering ? 'Registering...' : (isFull ? 'Sold Out' : 'Register Now / Get Ticket')}
+                                            </button>
+                                        ) : (
+                                            <div className="flex-1 flex flex-col gap-3">
+                                                <div className="bg-green-50 text-green-700 border border-green-200 p-4 rounded-xl flex items-center justify-center font-medium">
+                                                    <CheckCircle2 className="w-5 h-5 mr-2" />
+                                                    You are registered for this event!
+                                                </div>
+                                                <button
+                                                    onClick={() => navigate('/tickets')}
+                                                    className="w-full py-2.5 text-indigo-600 hover:bg-indigo-50 rounded-lg font-semibold transition-colors"
+                                                >
+                                                    View My Ticket
+                                                </button>
+                                            </div>
+                                        )}
+
+                                        {user && event.clubs?.president_id === user.id && (
+                                            <button
+                                                onClick={handleDeleteEvent}
+                                                className="p-3 bg-red-50 text-red-600 rounded-xl font-semibold border border-red-200 hover:bg-red-100 transition-colors"
+                                                title="Cancel Event"
+                                            >
+                                                Cancel Event
+                                            </button>
+                                        )}
+                                    </>
                                 )}
-
-                                {user && event.clubs?.president_id === user.id && (
-                                    <button
-                                        onClick={handleDeleteEvent}
-                                        className="p-3 bg-red-50 text-red-600 rounded-xl font-semibold border border-red-200 hover:bg-red-100 transition-colors"
-                                        title="Cancel Event"
-                                    >
-                                        Cancel Event
-                                    </button>
-                                )}
-
-
                             </div>
                         </div>
 
