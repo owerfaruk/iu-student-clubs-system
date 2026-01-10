@@ -49,7 +49,7 @@ const Login = () => {
                 </div>
 
                 <h2 className="text-3xl font-bold text-center text-gray-800 mb-2">
-                    {isLogin ? 'Welcome Back' : 'Join the Community'}
+                    {isLogin ? 'Welcome' : 'Join the Community'}
                 </h2>
                 <p className="text-center text-gray-500 mb-8">
                     Istanbul University Student Clubs
@@ -156,3 +156,4 @@ const Login = () => {
 };
 
 export default Login;
+
