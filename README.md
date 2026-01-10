@@ -1,16 +1,45 @@
-# React + Vite
+# 🎓 IU Student Clubs System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![GitHub repo size](https://img.shields.io/github/repo-size/owerfaruk/iu-student-clubs-system?style=for-the-badge)
+![GitHub last commit](https://img.shields.io/github/last-commit/owerfaruk/iu-student-clubs-system?style=for-the-badge&color=orange)
+![License](https://img.shields.io/github/license/owerfaruk/iu-student-clubs-system?style=for-the-badge&color=green)
 
-Currently, two official plugins are available:
+### 🛠 Tech Stack
+![Google Antigravity](https://img.shields.io/badge/Google_Antigravity-4285F4?style=for-the-badge&logo=google&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+İstanbul Üniversitesi AKSİS sistemindeki "Kulüpler" sekmesinin kullanıcı deneyimini iyileştirmek ve öğrencilerin sosyal etkileşimini artırmak amacıyla geliştirilmiş, **MVP** seviyesinde bir topluluk yönetim platformudur.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**[Live Demo]** : https://iu-student-clubs-system.vercel.app/
 
-## Expanding the ESLint configuration
+## 🚀 Proje Hakkında
+Bu proje, üniversite öğrencilerinin kulüpleri daha kolay keşfetmesini, etkinliklere dijital bilet (QR) ile katılmasını ve topluluk içi iletişimi tek bir merkezden yönetmesini sağlar. "Introduction to IT" dersi kapsamında gerçek bir soruna çözüm üretmek amacıyla geliştirilmiştir.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ✨ Temel Özellikler
+
+### 👤 Kullanıcılar İçin:
+* **Keşfet & Öneriler:** İlgi alanlarına göre özelleştirilmiş kulüp ve etkinlik önerileri.
+* **Dijital Bilet (QR Code):** Etkinliğe kayıt olduktan sonra oluşan kişiye özel karekod ile hızlı giriş.
+* **Kişisel Takvim:** Kayıt olunan tüm etkinliklerin tarih ve saat takibi.
+* **Topluluk Sohbeti:** Kulüp üyeleriyle gerçek zamanlı iletişim kurma imkanı.
+
+### 👑 Kulüp Başkanları İçin:
+* **Yönetim Paneli:** Üye listesini yönetme, yeni üye kabul etme veya çıkarma yetkisi.
+* **Etkinlik Takibi:** QR kod okutma özelliği sayesinde katılımcı istatistiklerini anlık görme.
+
+## 🛠️ Kullanılan Teknolojiler
+Proje, modern ve ölçeklenebilir bir tech-stack üzerine inşa edilmiştir:
+
+* **Frontend:** Google Antigravity (Framework/Tool)
+* **Backend & Database:** [Supabase](https://supabase.com/) (PostgreSQL, Auth, Real-time)
+* **Deployment:** [Vercel](https://vercel.com/)
+* **Version Control:** Git & GitHub
+
+## 📄 Lisans
+Bu proje MIT Lisansı ile lisanslanmıştır.
+
+⭐ Bu projeyi beğendiyseniz yıldız vermeyi unutmayın!
