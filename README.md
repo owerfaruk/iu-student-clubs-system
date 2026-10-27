@@ -39,7 +39,4 @@ Proje, modern ve ölçeklenebilir bir tech-stack üzerine inşa edilmiştir:
 * **Deployment:** [Vercel](https://vercel.com/)
 * **Version Control:** Git & GitHub
 
-## 📄 Lisans
-Bu proje MIT Lisansı ile lisanslanmıştır.
-
 ⭐ Bu projeyi beğendiyseniz yıldız vermeyi unutmayın!
